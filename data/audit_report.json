@@ -1,0 +1,230 @@
+{
+  "n_checked_by_calculation": 12,
+  "n_flagged": 7,
+  "flagged_ids": [
+    "AUD-03",
+    "AUD-04",
+    "AUD-06",
+    "AUD-08",
+    "AUD-10",
+    "AUD-11",
+    "AUD-12"
+  ],
+  "n_manual_reading_only": 16,
+  "checked_by_calculation": [
+    {
+      "id": "AUD-01",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Table II",
+      "claim": "M0 Eq. (9) alpha on EPAPS E-PRBMDO-68-041341",
+      "computed": -0.012633744107151719,
+      "printed": -0.01264,
+      "rel_diff_pct": 0.049492823166784564,
+      "threshold_pct": 1.0,
+      "flagged": false,
+      "note": ""
+    },
+    {
+      "id": "AUD-02",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Table II",
+      "claim": "P = (1 - 1.05251)/(-0.01264) vs printed 4.154",
+      "computed": 4.154272151898734,
+      "printed": 4.154,
+      "rel_diff_pct": 0.006551562319073362,
+      "threshold_pct": 0.5,
+      "flagged": false,
+      "note": ""
+    },
+    {
+      "id": "AUD-03",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Sec. IV.C",
+      "claim": "Segment-3 |d(Tn-Tq)/dT| (%) vs claimed <0.0075% cross-cal bound",
+      "computed": 0.09054664867009415,
+      "printed": 0.0075,
+      "rel_diff_pct": 1107.2886489345888,
+      "threshold_pct": 10.0,
+      "flagged": true,
+      "note": "12.1x above the claimed 0.0075% Segment-3 d(phi)/dT bound"
+    },
+    {
+      "id": "AUD-04",
+      "source": "Chester et al. 2020 (1912.03324v2) Eq. (41)",
+      "claim": "Exact alpha = 2 - 3/(3 - 1.51136) vs rounded -0.01525 used in Liu 2026 / #9822 / #12650",
+      "computed": -0.015262298285961151,
+      "printed": -0.01525,
+      "rel_diff_pct": 0.08064449810591119,
+      "threshold_pct": 0.05,
+      "flagged": true,
+      "note": "0.000012 rounding difference from nu = 0.67175 vs exact 1/(3 - 1.51136) = 0.67175408"
+    },
+    {
+      "id": "AUD-05",
+      "source": "Hasenbusch 2025 (2507.19265v1) Table IV",
+      "claim": "nu = 1/1.48872 vs printed 0.671718",
+      "computed": 0.671717985920791,
+      "printed": 0.671718,
+      "rel_diff_pct": 2.095999961420768e-06,
+      "threshold_pct": 0.001,
+      "flagged": false,
+      "note": ""
+    },
+    {
+      "id": "AUD-06",
+      "source": "Liu 2026 (Zenodo 24050416) Sec. 5",
+      "claim": "M1 LS Z_LR vs alpha_CB (r=0)",
+      "computed": 4.693254174423613,
+      "printed": 4.6,
+      "rel_diff_pct": 2.0272646613828975,
+      "threshold_pct": 2.0,
+      "flagged": true,
+      "note": ""
+    },
+    {
+      "id": "AUD-07",
+      "source": "Liu 2026 (Zenodo 24050416) Sec. 5",
+      "claim": "M1 MAP natural-prior Z_LR vs alpha_CB (r=0)",
+      "computed": 4.95837458219708,
+      "printed": 4.9,
+      "rel_diff_pct": 1.1913180040220324,
+      "threshold_pct": 2.0,
+      "flagged": false,
+      "note": ""
+    },
+    {
+      "id": "AUD-08",
+      "source": "Liu 2026 (Zenodo 24050416) Table 1",
+      "claim": "M1 L~N(0,50^2) Z_LR vs alpha_CB (r=0)",
+      "computed": 5.83568775049675,
+      "printed": 6.2,
+      "rel_diff_pct": 5.876004024245969,
+      "threshold_pct": 2.0,
+      "flagged": true,
+      "note": ""
+    },
+    {
+      "id": "AUD-09",
+      "source": "Physics Commons #9822 rev-2 reviewer audit",
+      "claim": "dchi2 at a_c^- = -0.025 with c1 free & alpha free on |t| >= 1e-6 vs quoted 3.2",
+      "computed": 3.853914626033287,
+      "printed": 3.2,
+      "rel_diff_pct": 20.434832063540213,
+      "threshold_pct": 25.0,
+      "flagged": false,
+      "note": "alpha-free gives dchi2=3.85 (alpha shifts to -0.0134); fixing alpha=alpha_CB raises dchi2 to 156.1"
+    },
+    {
+      "id": "AUD-10",
+      "source": "Physics Commons #12650 Sec. 3",
+      "claim": "Track-C max(sig_n/sig_q) vs max across all tracks (Track D first 4 pairs reach 1.312)",
+      "computed": 1.2900120336943444,
+      "printed": 1.3119917196510424,
+      "rel_diff_pct": 1.6752915149909742,
+      "threshold_pct": 1.0,
+      "flagged": true,
+      "note": "Track C is disjoint from A and B only, NOT from Track D's first 4 pairs [1.254, 1.312]"
+    },
+    {
+      "id": "AUD-11",
+      "source": "Physics Commons #12650 Sec. 2 (Seg3+B+C+D vs +P1/+P2u)",
+      "claim": "Seg3+B+C+D rms (pK) vs adding 12 T>0 pairs P1+/P2+u (91.0 pK vs 105.1 pK)",
+      "computed": 90.97310682588815,
+      "printed": 105.09481917607224,
+      "rel_diff_pct": 13.437115607502074,
+      "threshold_pct": 5.0,
+      "flagged": true,
+      "note": "Adding 12 T>0 pairs preserves c0,c1 to 4 digits and reduces residual rms by 13.4%"
+    },
+    {
+      "id": "AUD-12",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Abstract vs Table II",
+      "claim": "Abstract A+/A- uncertainty 0.002 vs Table II statistical error 0.0011",
+      "computed": 0.0011,
+      "printed": 0.002,
+      "rel_diff_pct": 44.99999999999999,
+      "threshold_pct": 10.0,
+      "flagged": true,
+      "note": "Abstract rounds/inflates statistical Table II uncertainty (0.0011) to systematic-inclusive 0.002"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Sec. IV.A",
+      "item": "First HRT nulled at -709 uK, second at -13 uK; hardware HRT #1 vs #2 identity not stated."
+    },
+    {
+      "id": "MAN-02",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Sec. IV.C",
+      "item": "Wide-range relative HRT deviation +/-35 nK, slope <5 ppm; Seg 2 3rd-order poly, Seg 3 2nd-order poly."
+    },
+    {
+      "id": "MAN-03",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Sec. IV.F",
+      "item": "Day-6 main-bath heater gas release; HRT #1 (29.4 mK/W, 0.11 uK/K) vs HRT #2 (19.7 mK/W, 0.21 uK/K)."
+    },
+    {
+      "id": "MAN-04",
+      "source": "Lipa 2003 (cond-mat/0310163v1) Sec. IV.G-H",
+      "item": "Cosmic-ray offsets 0.45 and 0.65 nK/count/s; acceleration 1.1 and 0.8 uK/g."
+    },
+    {
+      "id": "MAN-05",
+      "source": "CHPV 2006 (cond-mat/0605083v1) Abstract & Eqs. (3)-(8)",
+      "item": "alpha=-0.0151(3), nu=0.6717(1), omega=0.785(20), omega_2=1.8(2)."
+    },
+    {
+      "id": "MAN-06",
+      "source": "Hasenbusch 2006 (cond-mat/0607189v1) Abstract",
+      "item": "R_alpha = (1 - A+/A-)/alpha = 4.01(5)."
+    },
+    {
+      "id": "MAN-07",
+      "source": "Hasenbusch 2019 (1910.05916v2) Abstract",
+      "item": "Improved Z_8 clock model: nu=0.67169(7), eta=0.03810(8), omega=0.789(4)."
+    },
+    {
+      "id": "MAN-08",
+      "source": "Chester et al. 2020 (1912.03324v2) Sec. 4.2",
+      "item": "Cutting-surface O(2) bootstrap at Lambda=43; Eqs. (37)-(42) rigorous/best-fit dimensions."
+    },
+    {
+      "id": "MAN-09",
+      "source": "Hasenbusch 2025 (2507.19265v1) Abstract & Table IV",
+      "item": "Improved (q+1)-state clock model: y_t=1.48872(5), eta=0.03816(2), nu=0.671718(23)."
+    },
+    {
+      "id": "MAN-10",
+      "source": "Rychkov & Su 2024 (2311.15844v3)",
+      "item": "Rev. Mod. Phys. 96, 045004 (2024) review restating helium-4/O(2) bootstrap discrepancy."
+    },
+    {
+      "id": "MAN-11",
+      "source": "Rychkov 2026 (2509.02779v3)",
+      "item": "2026 conformal bootstrap review (PDF downloaded & archived outside repo)."
+    },
+    {
+      "id": "MAN-12",
+      "source": "Dohm 1998 (cond-mat/9803095v2)",
+      "item": "RG theory & universal amplitude ratios along the lambda line of 4He."
+    },
+    {
+      "id": "MAN-13",
+      "source": "Poluektov 2023 (2306.13439v1)",
+      "item": "Modified Ginzburg-Sobyanin exponents; distinct from 3D XY RG refit."
+    },
+    {
+      "id": "MAN-14",
+      "source": "Zongmin Liu / Dylan Z. Liu (Zenodo 23440122 & 24050416 metadata)",
+      "item": "Zenodo created 2026-10-17 / 2026-11-08 (metadata pub_date printed 2024-09-17 / 2025-01-08); CC BY 4.0."
+    },
+    {
+      "id": "MAN-15",
+      "source": "Physics Commons #9822 (26 Dec 2026)",
+      "item": "EPS 190-point analysis, withdrawal of 13 uK / 1.28-sigma claim, rev-1 & rev-2 reviews."
+    },
+    {
+      "id": "MAN-16",
+      "source": "Physics Commons #12650 (29 Dec 2026)",
+      "item": "Raw-table S1/S2/S3 analysis, rev-1 critiques on lambda in {0,1} and Track-C post-selection, row-172/174 text typo (actual Track C pair is 173/175)."
+    }
+  ]
+}

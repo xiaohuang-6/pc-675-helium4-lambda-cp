@@ -1,0 +1,16 @@
+{
+  "sha1_verified": true,
+  "n_window": 1720,
+  "n_pairs": 819,
+  "n_singles": 82,
+  "exact_comps": 18,
+  "greedy_comps": 5,
+  "S2_BCD_lin": {"c0_pct": 0.09054665, "c0_err": 0.00179060, "rms_pK": 30.52271968},
+  "S2_Seg3BCD_quad": {"c0_pct": 0.09487574, "c0_err": 0.00672693, "c1_pct_per_uK": 0.01086970, "c1_err": 0.00107036, "rms_pK": 105.09481918},
+  "S2_Seg3BD_noC_quad": {"c0_pct": 0.09496476, "c1_pct_per_uK": 0.01088349},
+  "S2_Seg3BCDP1P2u_quad": {"c0_pct": 0.09496058, "c1_pct_per_uK": 0.01088252, "rms_pK": 90.97310683},
+  "M0": {"alpha": -0.01263374, "chi2": 2444.93098295, "birge": 1.19433977, "Z_CB": 11.06447013},
+  "M1_LS_raw": {"alpha": -0.01174472, "chi2": 2430.09448790, "birge": 1.19245102, "Z_CB": 4.69541869},
+  "MC_200_rMLE": {"mean_r": 0.69422651, "std_r": 0.02677007, "fisher_std_r": 0.02820330, "mean_d": 0.00095412},
+  "MC_200_M0_vs_M1": {"true_alpha": -0.01526225, "mean_alpha_M0": -0.01527483, "mean_Z_M0": 0.76796687, "mean_alpha_M1_fixed_e": -0.01525977}
+}

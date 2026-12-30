@@ -1,0 +1,222 @@
+{
+  "n_tests": 36,
+  "n_passed": 36,
+  "tests": [
+    {
+      "id": "TT-01",
+      "desc": "python3 -O refused with exit 2",
+      "rejected_tamper": true,
+      "detail": "rc=2"
+    },
+    {
+      "id": "TT-02",
+      "desc": "PYTHONOPTIMIZE=1 refused with exit 2",
+      "rejected_tamper": true,
+      "detail": "rc=2"
+    },
+    {
+      "id": "TT-03",
+      "desc": "python3 -OO refused with exit 2",
+      "rejected_tamper": true,
+      "detail": "rc=2"
+    },
+    {
+      "id": "TT-04",
+      "desc": "1-bit flip in LPE_Cp_040803.TXT rejected",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-05",
+      "desc": "1-bit flip in bin_Cp_040803.TXT rejected",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-06",
+      "desc": "wrong hyperscaling sign (2+3*nu) rejected",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-07",
+      "desc": "2D hyperscaling (2-2*nu) rejected",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-08",
+      "desc": "CB2020 Arb ball encloses exact alpha and matches interval midpoint",
+      "rejected_tamper": true,
+      "detail": "diff_exact=4.55e-08 diff_mid=1.48e-09"
+    },
+    {
+      "id": "TT-09",
+      "desc": "H2025 Arb ball encloses exact alpha and matches interval midpoint",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-10",
+      "desc": "e_- == e_+ identity holds",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-11",
+      "desc": "T1 near-linear gap 2*Delta - 1 > 0.05",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-12",
+      "desc": "wrong sign on rel_dCp rejected",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-13",
+      "desc": "r_MLE formula rejects Su<Sv returning positive",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-14",
+      "desc": "r_MLE formula exact at r=0.7",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-15",
+      "desc": "Fisher Var(r_hat) shrinks as (1-r^2)^2",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-16",
+      "desc": "Schur VIF diverges as rho->1",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-17",
+      "desc": "T2 common-mode invariance verified",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-18",
+      "desc": "Total 1723 / window 1720 rows",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-19",
+      "desc": "Excluded rows exactly 1346,1347,1348 (1-based)",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-20",
+      "desc": "Row 120 singleton marker at -11.54 uK",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-21",
+      "desc": "Quartet 173/175 is Track C (not 172/174)",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-22",
+      "desc": "B+C+D dBIC strongly rejects pulse-index drift",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-23",
+      "desc": "Track D first 4 pairs overlap Track C sig ratio",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-24",
+      "desc": "ABCD zero-param Var(v) drop > 3x",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-25",
+      "desc": "Seg3+B+C+D+P1+P2u rms improves vs Seg3+B+C+D",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-26",
+      "desc": "M0 > 10 sigma, M1 LS in [4.2, 5.0] sigma",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-27",
+      "desc": "80-dps Arb sigma(alpha) matches IEEE within 1e-5 rel (cond_norm ~ 5.2e10)",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-28",
+      "desc": "lambda=0 vs lambda=1 diverge (>2 sigma gap) with no-off",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-29",
+      "desc": "Sidak-4 p >= raw min p",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-30",
+      "desc": "#9822 a_c^- c1-free widens error & alpha-free dchi2(-0.025) < 10",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-31",
+      "desc": "Mixture variance >= within-lambda variance",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-32",
+      "desc": "Bayes factor scales as +ln(W/0.02)",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-33",
+      "desc": "Dynamic audit flags AUD-03 and AUD-10",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-34",
+      "desc": "audit_literature.py has zero hardcoded True flags",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-35",
+      "desc": "C++17 S2 Seg3+B+C+D+P1+P2u agrees with Python to <1e-6",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-36",
+      "desc": "Manifest SHA-256 exact match & rejects flipped digest",
+      "rejected_tamper": true,
+      "detail": ""
+    }
+  ]
+}

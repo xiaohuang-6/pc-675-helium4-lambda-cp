@@ -1,0 +1,28 @@
+{
+  "theorem": "T2_dual_HRT_Jacobian_nonidentifiability_MLE_r_Schur_VIF",
+  "sympy_exact": {
+    "d_Tn_minus_Tq_dT": "-delta_n + delta_q",
+    "rel_dCp_exact": "(-delta_n + delta_q)/(delta_n - 1)",
+    "rel_dCp_series_in_delta": "delta**2*lam + delta",
+    "common_mode_invariance_slope": 0,
+    "common_mode_invariance_first_order_dCp": 0,
+    "residual_coeff_delta_n_with_T_arg": "-A/x**alpha + A/(alpha*x**alpha) + B",
+    "rotated_quad_uv": "(r*u**2 - r*v**2 - u**2 - v**2)/(r**2 - 1)",
+    "r_hat_MLE": "(S_u - S_v)/(S_u + S_v)",
+    "Var_r_hat_MLE": "(r**4 - 2*r**2 + 1)/N_p",
+    "FIM_s2_r_offdiag": "N_p*r/(sigma2*(r**2 - 1))",
+    "VIF_alpha_from_L": "-1/(rho_aL**2 - 1)"
+  },
+  "arb_80dps": {
+    "rho_aL_for_3p1x_inflation": "[0.94741754 +/- 2.59e-9]",
+    "T_arg_correction_ratio_at_1uK": "[-0.051096372 +/- 1.64e-10]",
+    "delta_0p095pct_second_order_lam1_pct": 9.025e-05
+  },
+  "checks": {
+    "cholesky_whitening_exact": true,
+    "r_mle_profile_exact": true,
+    "fisher_var_r_exact": true,
+    "schur_vif_exact": true,
+    "common_mode_unidentifiable_from_diff_only": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "theorem": "T1_RG_expansion_pole_cancellation_hyperscaling",
+  "sympy_exact": {
+    "e_exact_from_ut": "(-alpha**2*q_1 + 5*alpha*q_1 + alpha - 6*q_1 - 1)/(alpha - 1)",
+    "e_minus_equals_e_plus": true,
+    "e_at_q1_zero": "1",
+    "de_dq1": "(-alpha**2 + 5*alpha - 6)/(alpha - 1)",
+    "limit_alpha0_minus": "B_0 - L*x + log(x**(A_m*e*x - A_m))",
+    "limit_alpha0_plus": "-A_m*R*e*x - A_m*R + B_0 + L*x - log(x**(A_m*e*x + A_m))",
+    "limit_alpha0_minus_full_polefree": "-A1_m*e*x**(Delta + 1) + A1_m*x**Delta - A2_m*e*x**(2*Delta + 1) + A2_m*x**(2*Delta) + B_0 - L*x + log(x**(A_m*e*x - A_m))",
+    "dalpha_dDelta_s": "-3/(Delta_s - 3)**2",
+    "dalpha_dyt": "3/y_t**2",
+    "near_linear_exponents_CB": {
+      "E_t": 1.0,
+      "e_t_1_minus_alpha": 1.0152622982859612,
+      "b_t_2Delta_minus_alpha": 1.0820078089181333,
+      "b_t_lipa_Delta0529": 1.07064
+    }
+  },
+  "arb_80dps_intervals": {
+    "CB2020_rig_Eq41": {
+      "nu": "[0.6717540999 +/- 9.93e-5]",
+      "alpha": "[-0.01526229829 +/- 2.98e-4]",
+      "alpha_mid": -0.015262298285961151,
+      "alpha_rad": 0.00029783323407173157
+    },
+    "CB2020_best_Eq38": {
+      "nu": "[0.6717540948 +/- 8.13e-5]",
+      "alpha": "[-0.01526228338 +/- 2.44e-4]"
+    },
+    "H2025_MC": {
+      "nu": "[0.6717179869 +/- 2.26e-5]",
+      "alpha": "[-0.01515396126 +/- 6.77e-5]",
+      "alpha_mid": -0.015153961256146431,
+      "alpha_rad": 6.768666207790375e-05
+    },
+    "H2019_MC": {
+      "nu": "[0.6716900000 +/- 7.01e-5]",
+      "alpha": "[-0.01507000000 +/- 2.11e-4]",
+      "Delta": "[0.52996341 +/- 2.75e-3]"
+    },
+    "CHPV2006": {
+      "nu": "[0.6717000000 +/- 1.01e-4]",
+      "alpha": "[-0.01510000000 +/- 3.01e-4]",
+      "Delta": "[0.52728450 +/- 0.0136]",
+      "Delta2": "[1.2090600 +/- 0.135]"
+    },
+    "Delta_CB_from_0794_8": "[0.53337276 +/- 5.46e-3]",
+    "Lipa2003_TableII_P_recomputed": 4.154272151898734,
+    "ApAm_H2006_at_CB2020": "[1.0612018 +/- 1.98e-3]",
+    "ApAm_H2006_at_H2025": "[1.0607674 +/- 1.04e-3]",
+    "Z_LipaTableII_vs_CB2020_fixed_th": 10.926242858171463,
+    "Z_LipaTableII_vs_CB2020_with_th": 6.8557196244195175,
+    "Z_LipaTableII_vs_H2025_fixed_th": 10.474838567276796,
+    "Z_LipaTableII_vs_H2025_with_th": 10.081566942797528,
+    "Z_LipaAbstract_vs_CB2020_fixed_th": 8.54099428653717
+  },
+  "checks": {
+    "e_minus_equals_e_plus_verified": true,
+    "pole_cancellation_exact": true,
+    "near_linear_gap_CB_2Delta_minus_1": 0.08200780891813338,
+    "lipa_abstract_8sigma_check": true
+  }
+}
