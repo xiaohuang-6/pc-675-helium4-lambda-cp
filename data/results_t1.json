@@ -1,13 +1,21 @@
 {
   "theorem": "T1_RG_expansion_pole_cancellation_hyperscaling",
   "sympy_exact": {
+    "e_k_general_p": "(p**2*q_1 + p*q_1 + p - 1)/(p - 1)",
     "e_exact_from_ut": "(-alpha**2*q_1 + 5*alpha*q_1 + alpha - 6*q_1 - 1)/(alpha - 1)",
+    "e_0_exact": "(-alpha**2*q_1 + 5*alpha*q_1 + alpha - 6*q_1 - 1)/(alpha - 1)",
+    "e_1_exact": "(Delta**2*q_1 - 2*Delta*alpha*q_1 + 5*Delta*q_1 + Delta + alpha**2*q_1 - 5*alpha*q_1 - alpha + 6*q_1 + 1)/(Delta - alpha + 1)",
+    "e_2_exact": "(4*Delta**2*q_1 - 4*Delta*alpha*q_1 + 10*Delta*q_1 + 2*Delta + alpha**2*q_1 - 5*alpha*q_1 - alpha + 6*q_1 + 1)/(2*Delta - alpha + 1)",
+    "e1_minus_e0_over_q1": "Delta*(Delta*alpha - Delta - alpha**2 + 2*alpha + 1)/(Delta*alpha - Delta - alpha**2 + 2*alpha - 1)",
+    "e2_minus_e0_over_q1": "2*Delta*(2*Delta*alpha - 2*Delta - alpha**2 + 2*alpha + 1)/(2*Delta*alpha - 2*Delta - alpha**2 + 2*alpha - 1)",
+    "common_e_is_fit_ansatz": true,
     "e_minus_equals_e_plus": true,
+    "e_k_minus_equals_e_k_plus": true,
     "e_at_q1_zero": "1",
     "de_dq1": "(-alpha**2 + 5*alpha - 6)/(alpha - 1)",
-    "limit_alpha0_minus": "B_0 - L*x + log(x**(A_m*e*x - A_m))",
-    "limit_alpha0_plus": "-A_m*R*e*x - A_m*R + B_0 + L*x - log(x**(A_m*e*x + A_m))",
-    "limit_alpha0_minus_full_polefree": "-A1_m*e*x**(Delta + 1) + A1_m*x**Delta - A2_m*e*x**(2*Delta + 1) + A2_m*x**(2*Delta) + B_0 - L*x + log(x**(A_m*e*x - A_m))",
+    "limit_alpha0_minus": "B_0 - L*x + log(x**(A_m*e_0*x - A_m))",
+    "limit_alpha0_plus": "-A_m*R*e_0*x - A_m*R + B_0 + L*x - log(x**(A_m*e_0*x + A_m))",
+    "limit_alpha0_minus_full_polefree": "-A1_m*e_1*x**(Delta + 1) + A1_m*x**Delta - A2_m*e_2*x**(2*Delta + 1) + A2_m*x**(2*Delta) + B_0 - L*x + log(x**(A_m*e_0*x - A_m))",
     "dalpha_dDelta_s": "-3/(Delta_s - 3)**2",
     "dalpha_dyt": "3/y_t**2",
     "near_linear_exponents_CB": {
@@ -18,6 +26,13 @@
     }
   },
   "arb_80dps_intervals": {
+    "wegner_ek_q1_coeffs_CB": {
+      "c0": "[5.9851975 +/- 3.24e-3]",
+      "c1": "[5.8402596 +/- 0.0444]",
+      "c2": "[6.0430019 +/- 0.0712]",
+      "c1_minus_c0_pct": -2.4220355844590813,
+      "c2_minus_c0_pct": 0.96631025953684
+    },
     "CB2020_rig_Eq41": {
       "nu": "[0.6717540999 +/- 9.93e-5]",
       "alpha": "[-0.01526229829 +/- 2.98e-4]",
@@ -57,6 +72,8 @@
   },
   "checks": {
     "e_minus_equals_e_plus_verified": true,
+    "e_k_distinct_for_nonzero_q1": true,
+    "common_e_requires_q1_zero_or_ansatz": true,
     "pole_cancellation_exact": true,
     "near_linear_gap_CB_2Delta_minus_1": 0.08200780891813338,
     "lipa_abstract_8sigma_check": true

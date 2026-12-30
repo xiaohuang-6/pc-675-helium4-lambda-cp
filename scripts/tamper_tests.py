@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""36 adversarial tamper tests for PC-675 covering math, physics, SHA-1 integrity,
--O/PYTHONOPTIMIZE=1 refusal (literal exit 2), dynamic audit flags, C++17 cross-check, and manifest SHA-256."""
+"""37 adversarial tamper tests for PC-675 covering math, physics, SHA-1 integrity,
+-O/PYTHONOPTIMIZE=1 refusal (literal exit 2), dynamic audit flags, exact Bayes-rule mixture
+identities (unscaled and Birge-scaled), C++17 cross-check, and manifest SHA-256."""
 from __future__ import annotations
 
 import hashlib
@@ -93,7 +94,10 @@ def run_tests() -> dict:
     exact_mc = 2 - 3 / 1.48872
     check("TT-09", "H2025 Arb ball encloses exact alpha and matches interval midpoint",
           abs(a_mc - exact_mc) <= a_mc_rad and abs(a_mc - 0.5 * ((2 - 3 / (1.48872 - 0.00005)) + (2 - 3 / (1.48872 + 0.00005)))) < 1e-7)
-    check("TT-10", "e_- == e_+ identity holds", t1["sympy_exact"]["e_minus_equals_e_plus"] is True)
+    check("TT-10", "e_{k,-} == e_{k,+} for k=0,1,2 and e_1,e_2 != e_0 for q_1!=0",
+          t1["sympy_exact"]["e_k_minus_equals_e_k_plus"] is True
+          and t1["sympy_exact"]["common_e_is_fit_ansatz"] is True
+          and t1["checks"]["e_k_distinct_for_nonzero_q1"] is True)
     check("TT-11", "T1 near-linear gap 2*Delta - 1 > 0.05", t1["checks"]["near_linear_gap_CB_2Delta_minus_1"] > 0.05)
 
     # 12-17: T2 dual-HRT sign, O(delta^2), r_MLE bounds, Fisher variance, Schur VIF
@@ -109,9 +113,15 @@ def run_tests() -> dict:
     check("TT-18", "Total 1723 / window 1720 rows", t3["counts"]["total_rows"] == 1723 and t3["counts"]["window_rows"] == 1720)
     check("TT-19", "Excluded rows exactly 1346,1347,1348 (1-based)", t3["counts"]["excluded_rows_1based"] == [1346, 1347, 1348])
     check("TT-20", "Row 120 singleton marker at -11.54 uK", t3["singleton_120_null_marker"]["is_singleton"] and abs(t3["singleton_120_null_marker"]["dT_uK"] + 11.539012) < 1e-4)
-    check("TT-21", "Quartet 173/175 is Track C (not 172/174)", t3["quartet_173_176_audit"]["pair_C_rows_1based"] == [173, 175] and t3["quartet_173_176_audit"]["row_172_is_Track_D"])
+    check("TT-21", "All 5 Track-C pairs match #12650 0-based indices (1-based minus 1)",
+          t3["quartet_173_176_audit"]["pair_C_rows_1based"] == [173, 175]
+          and t3["quartet_173_176_audit"]["pair_C_rows_0based"] == [172, 174]
+          and t3["quartet_173_176_audit"]["row_172_1based_is_Track_D"] is True
+          and t3["quartet_173_176_audit"]["matches_issue12650_0based_exact"] is True)
     check("TT-22", "B+C+D dBIC strongly rejects pulse-index drift", t3["tcol_regressions"]["BCD_dBIC_T_vs_k"] < -70.0)
-    check("TT-23", "Track D first 4 pairs overlap Track C sig ratio", t3["telemetry_audit_vs_issue12650"]["disjoint_from_AB_only_not_D"] is True)
+    check("TT-23", "Track C disjoint from A+B (confirming #12650); Track D first 4 also elevated",
+          t3["telemetry_observations"]["C_disjoint_from_AB_confirms_issue12650"] is True
+          and t3["telemetry_observations"]["Track_D_first4_also_elevated_above_AB"] is True)
     check("TT-24", "ABCD zero-param Var(v) drop > 3x", t3["var_v_reduction_zero_param"]["ABCD_drop"] > 3.0)
     check("TT-25", "Seg3+B+C+D+P1+P2u rms improves vs Seg3+B+C+D",
           t3["tcol_regressions"]["Seg3_BCD_P1P2u_quad"]["rms_pK"] < t3["tcol_regressions"]["Seg3_BCD_quad"]["rms_pK"])
@@ -131,14 +141,25 @@ def run_tests() -> dict:
           and t4["issue9822_ac_minus_audit"]["c1_free"]["am_err"] > t4["issue9822_ac_minus_audit"]["c1_zero"]["am_err"]
           and t4["issue9822_ac_minus_audit"].get("c1_free_alpha_free", {"dchi2_at_m0p025": 999.0})["dchi2_at_m0p025"] < 10.0)
 
-    # 31-32: T5 mixture variance decomposition & prior-width log scaling
-    mn = t5["equal_lambda_mixture_no_offset"]
-    check("TT-31", "Mixture variance >= within-lambda variance", mn["equal_mix_alpha_sd"] >= mn["within_lambda_rms_sd"])
+    # 31-32: T5 exact Bayes-rule evidence-weighted mixture (unscaled + Birge-scaled) & prior-width log scaling
+    bf_by_lbl = {b["label"]: b for b in t4["bayes_factors"]}
+    def lse2(a, b):
+        m = max(a, b)
+        return m + math.log(math.exp(a - m) + math.exp(b - m))
+    mn = t5["equal_prior_bayes_mixture_no_offset"]["unscaled"]
+    b0n, b1n = bf_by_lbl["S1+S2(0.0,+P+T) no-off"], bf_by_lbl["S1+S2(1.0,+P+T) no-off"]
+    exp_lnB_n = lse2(b0n["log_Z_CB"], b1n["log_Z_CB"]) - lse2(b0n["log_Z_free"], b1n["log_Z_free"])
+    check("TT-31", "Exact Bayes-rule unscaled mixture weights & lnB ratio of summed evidences",
+          abs(mn["mix_lnB_CB"] - exp_lnB_n) < 1e-12
+          and abs((mn["w_free_lambda_0"] + mn["w_free_lambda_1"]) - 1.0) < 1e-12
+          and abs(mn["mix_alpha_sd"] ** 2 - (mn["within_lambda_rms_sd"] ** 2 + mn["between_lambda_sd"] ** 2)) < 1e-12
+          and mn["mix_alpha_sd"] >= mn["within_lambda_rms_sd"])
     pw = t5["prior_width_scaling_lnB_CB"]["Liu_raw"]
     check("TT-32", "Bayes factor scales as +ln(W/0.02)", abs((pw["W=0.05"] - pw["W=0.02"]) - math.log(2.5)) < 1e-12)
 
-    # 33: Dynamic audit contains zero hardcoded booleans and flags AUD-03 & AUD-10
-    check("TT-33", "Dynamic audit flags AUD-03 and AUD-10", "AUD-03" in aud["flagged_ids"] and "AUD-10" in aud["flagged_ids"])
+    # 33: Dynamic audit contains zero hardcoded booleans, flags AUD-03, and does NOT flag withdrawn AUD-10
+    check("TT-33", "Dynamic audit flags AUD-03 and confirms AUD-10 not flagged (#12650 accurate)",
+          "AUD-03" in aud["flagged_ids"] and "AUD-10" not in aud["flagged_ids"])
     # Check audit_literature.py does not contain '"flagged": True' or '"verified": True'
     aud_src = open(os.path.join(SCRIPT_DIR, "audit_literature.py"), encoding="utf-8").read()
     check("TT-34", "audit_literature.py has zero hardcoded True flags",
@@ -155,14 +176,22 @@ def run_tests() -> dict:
               and abs(cpp["M0"]["Z_CB"] - mat["M0 Lipa (r=0, Delta=0.529)"]["Z_CB"]) < 0.01
               and abs(cpp["M1_LS_raw"]["Z_CB"] - mat["M1 Liu LS (r=0)"]["Z_CB"]) < 0.02)
 
-    # 36: Manifest SHA-256 tamper detection (in temp copy)
+    # 36: Birge-scaled exact Bayes-rule mixture identity (4-track & no-off)
+    m4b = t5["equal_prior_bayes_mixture_4track_fixed"]["birge_scaled"]
+    b0_4, b1_4 = bf_by_lbl["S1+S2(0.0,+P+T) 4-track"], bf_by_lbl["S1+S2(1.0,+P+T) 4-track"]
+    exp_lnB_4b = lse2(b0_4["log_Z_CB_birge"], b1_4["log_Z_CB_birge"]) - lse2(b0_4["log_Z_free_birge"], b1_4["log_Z_free_birge"])
+    exp_lnB_4mb = lse2(b0_4["log_Z_MC_birge"], b1_4["log_Z_MC_birge"]) - lse2(b0_4["log_Z_free_birge"], b1_4["log_Z_free_birge"])
+    check("TT-36", "Exact Bayes-rule Birge-scaled mixture matches ratio of summed evidences",
+          abs(m4b["mix_lnB_CB"] - exp_lnB_4b) < 1e-12 and abs(m4b["mix_lnB_MC"] - exp_lnB_4mb) < 1e-12)
+
+    # 37: Manifest SHA-256 tamper detection (in temp copy)
     man_path = os.path.join(REPO_DIR, "manifest.json")
     if os.path.isfile(man_path):
         man = json.load(open(man_path))
         first_rel = next(iter(man["files"]))
         exp_sha = man["files"][first_rel]
         actual_sha = hashlib.sha256(open(os.path.join(REPO_DIR, first_rel), "rb").read()).hexdigest()
-        check("TT-36", "Manifest SHA-256 exact match & rejects flipped digest",
+        check("TT-37", "Manifest SHA-256 exact match & rejects flipped digest",
               actual_sha == exp_sha and (actual_sha[:-1] + ("0" if actual_sha[-1] != "0" else "1")) != exp_sha)
 
     return {"n_tests": len(results), "n_passed": sum(1 for r in results if r["rejected_tamper"]), "tests": results}

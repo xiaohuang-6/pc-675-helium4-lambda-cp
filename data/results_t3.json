@@ -48,15 +48,68 @@
       173,
       175
     ],
+    "pair_C_rows_0based": [
+      172,
+      174
+    ],
     "pair_C_Tn_minus_Tq_nK": -1.6702300000000017,
     "pair_C_sig_ratio": 1.2642436149312377,
     "pair_A_rows_1based": [
       174,
       176
     ],
+    "pair_A_rows_0based": [
+      173,
+      175
+    ],
     "pair_A_Tn_minus_Tq_nK": -5.501919999999993,
     "pair_A_sig_ratio": 1.1129032258064515,
-    "row_172_is_Track_D": true
+    "row_172_1based_is_Track_D": true,
+    "all_5_track_C_pairs_1based": [
+      [
+        143,
+        144
+      ],
+      [
+        149,
+        150
+      ],
+      [
+        155,
+        156
+      ],
+      [
+        173,
+        175
+      ],
+      [
+        187,
+        188
+      ]
+    ],
+    "all_5_track_C_pairs_0based": [
+      [
+        142,
+        143
+      ],
+      [
+        148,
+        149
+      ],
+      [
+        154,
+        155
+      ],
+      [
+        172,
+        174
+      ],
+      [
+        186,
+        187
+      ]
+    ],
+    "matches_issue12650_0based_exact": true
   },
   "tcol_regressions": {
     "BCD_lin": {
@@ -430,7 +483,7 @@
       "median_step_ratio": 1.2147408347737358
     }
   },
-  "telemetry_audit_vs_issue12650": {
+  "telemetry_observations": {
     "Track_C_sig_ratio_range": [
       1.2000000000000002,
       1.2900120336943444
@@ -448,7 +501,8 @@
       1.119814878299623
     ],
     "MW_U_C_vs_AB_p": 4.9142464003145115e-05,
-    "disjoint_from_AB_only_not_D": true
+    "C_disjoint_from_AB_confirms_issue12650": true,
+    "Track_D_first4_also_elevated_above_AB": true
   },
   "seg2_audit": {
     "slope_gt_minus400uK_pct": 0.0034875846587073276,

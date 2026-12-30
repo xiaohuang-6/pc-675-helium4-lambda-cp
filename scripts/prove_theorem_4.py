@@ -604,12 +604,19 @@ def run(data_dir: str | None = None, fast_bf: bool = False) -> dict:
         wts /= float(np.trapezoid(wts, alpha_grid))
         mean_a = float(np.trapezoid(alpha_grid * wts, alpha_grid))
         var_a = float(np.trapezoid(((alpha_grid - mean_a) ** 2) * wts, alpha_grid))
+        wts_b = np.exp(np.array(l_grid_b) - l_max_b)
+        wts_b /= float(np.trapezoid(wts_b, alpha_grid))
+        mean_a_b = float(np.trapezoid(alpha_grid * wts_b, alpha_grid))
+        var_a_b = float(np.trapezoid(((alpha_grid - mean_a_b) ** 2) * wts_b, alpha_grid))
         return {"label": label, "birge": s_birge,
                 "lnB_CB": log_Z_cb - log_Z_free, "lnB_MC": log_Z_mc - log_Z_free,
                 "lnB_CB_birge": log_Z_cb_b - log_Z_free_b, "lnB_MC_birge": log_Z_mc_b - log_Z_free_b,
                 "post_alpha_mean": mean_a, "post_alpha_sd": math.sqrt(max(0.0, var_a)),
+                "post_alpha_mean_birge": mean_a_b, "post_alpha_sd_birge": math.sqrt(max(0.0, var_a_b)),
                 "log_Z_CB": log_Z_cb, "log_Z_MC": log_Z_mc, "log_Z_free": log_Z_free,
-                "alpha_grid": alpha_grid.tolist(), "log_marg_rel": (np.array(l_grid) - l_max).tolist()}
+                "log_Z_CB_birge": log_Z_cb_b, "log_Z_MC_birge": log_Z_mc_b, "log_Z_free_birge": log_Z_free_b,
+                "alpha_grid": alpha_grid.tolist(), "log_marg_rel": (np.array(l_grid) - l_max).tolist(),
+                "log_marg_rel_birge": (np.array(l_grid_b) - l_max_b).tolist()}
 
     bayes_factors = [
         calc_lnB("Liu raw (r=0, MAP nat)", C_w0, dT_w0, S_w0, prior="nat"),

@@ -118,14 +118,16 @@ def run() -> dict:
               f"(alpha shifts to {ac['c1_free_alpha_free']['alpha_m0p025']:.4f}); "
               f"fixing alpha=alpha_CB raises dchi2 to {ac['c1_free']['dchi2_at_m0p025']:.1f}"),
     )
-    # AUD-10: Issue #12650 Track-C telemetry claim: sigma_n/sigma_q [1.198,1.286] vs Track D first-4 [1.254, 1.312]
-    d_max = t3["telemetry_audit_vs_issue12650"]["Track_D_first4_sig_ratio_range"][1]
-    c_max = t3["telemetry_audit_vs_issue12650"]["Track_C_sig_ratio_range"][1]
+    # AUD-10: Issue #12650 Sec. 3 Track-C max(sig_n/sig_q) = 1.286 vs recomputed 1.290 (disjoint from A and B only, NOT claimed disjoint from D)
+    c_max = t3["telemetry_observations"]["Track_C_sig_ratio_range"][1]
+    d_first4 = t3["telemetry_observations"]["Track_D_first4_sig_ratio_range"]
     add_check(
         "AUD-10", "Physics Commons #12650 Sec. 3",
-        "Track-C max(sig_n/sig_q) vs max across all tracks (Track D first 4 pairs reach 1.312)",
-        c_max, d_max, tol_pct=1.0,
-        note="Track C is disjoint from A and B only, NOT from Track D's first 4 pairs [1.254, 1.312]",
+        "Track-C max(sig_n/sig_q) recomputed vs #12650 quoted 1.286 (A/B disjointness confirmed)",
+        c_max, 1.286, tol_pct=1.0,
+        note=(f"Confirmed #12650 (withdrew earlier false correction): #12650 states C vs A and B only "
+              f"(not D), and uses 0-based row indices. Independent note: Track D first 4 pairs also reach "
+              f"[{d_first4[0]:.3f}, {d_first4[1]:.3f}]."),
     )
     # AUD-11: Issue #12650 Sec. 1-2 omits T>0 S2 continuation (+0.095% across +0.11..+0.33 uK)
     add_check(
@@ -160,7 +162,7 @@ def run() -> dict:
         {"id": "MAN-13", "source": "Poluektov 2023 (2306.13439v1)", "item": "Modified Ginzburg-Sobyanin exponents; distinct from 3D XY RG refit."},
         {"id": "MAN-14", "source": "Zongmin Liu / Dylan Z. Liu (Zenodo 23440122 & 24050416 metadata)", "item": "Zenodo created 2026-10-17 / 2026-11-08 (metadata pub_date printed 2024-09-17 / 2025-01-08); CC BY 4.0."},
         {"id": "MAN-15", "source": "Physics Commons #9822 (26 Dec 2026)", "item": "EPS 190-point analysis, withdrawal of 13 uK / 1.28-sigma claim, rev-1 & rev-2 reviews."},
-        {"id": "MAN-16", "source": "Physics Commons #12650 (29 Dec 2026)", "item": "Raw-table S1/S2/S3 analysis, rev-1 critiques on lambda in {0,1} and Track-C post-selection, row-172/174 text typo (actual Track C pair is 173/175)."},
+        {"id": "MAN-16", "source": "Physics Commons #12650 (29 Dec 2026)", "item": "Raw-table S1/S2/S3 analysis, rev-1 critiques on lambda in {0,1} and Track-C post-selection; uses 0-based row indices throughout (all 5 Track-C pairs match 1-based minus 1, e.g. 172/174 == 1-based 173/175), and compares Track-C sig_n/sig_q against Tracks A and B only."},
     ]
 
     flagged_ids = [e["id"] for e in calc_entries if e["flagged"]]

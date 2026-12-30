@@ -1,6 +1,6 @@
 {
-  "n_tests": 36,
-  "n_passed": 36,
+  "n_tests": 37,
+  "n_passed": 37,
   "tests": [
     {
       "id": "TT-01",
@@ -58,7 +58,7 @@
     },
     {
       "id": "TT-10",
-      "desc": "e_- == e_+ identity holds",
+      "desc": "e_{k,-} == e_{k,+} for k=0,1,2 and e_1,e_2 != e_0 for q_1!=0",
       "rejected_tamper": true,
       "detail": ""
     },
@@ -124,7 +124,7 @@
     },
     {
       "id": "TT-21",
-      "desc": "Quartet 173/175 is Track C (not 172/174)",
+      "desc": "All 5 Track-C pairs match #12650 0-based indices (1-based minus 1)",
       "rejected_tamper": true,
       "detail": ""
     },
@@ -136,7 +136,7 @@
     },
     {
       "id": "TT-23",
-      "desc": "Track D first 4 pairs overlap Track C sig ratio",
+      "desc": "Track C disjoint from A+B (confirming #12650); Track D first 4 also elevated",
       "rejected_tamper": true,
       "detail": ""
     },
@@ -184,7 +184,7 @@
     },
     {
       "id": "TT-31",
-      "desc": "Mixture variance >= within-lambda variance",
+      "desc": "Exact Bayes-rule unscaled mixture weights & lnB ratio of summed evidences",
       "rejected_tamper": true,
       "detail": ""
     },
@@ -196,7 +196,7 @@
     },
     {
       "id": "TT-33",
-      "desc": "Dynamic audit flags AUD-03 and AUD-10",
+      "desc": "Dynamic audit flags AUD-03 and confirms AUD-10 not flagged (#12650 accurate)",
       "rejected_tamper": true,
       "detail": ""
     },
@@ -214,6 +214,12 @@
     },
     {
       "id": "TT-36",
+      "desc": "Exact Bayes-rule Birge-scaled mixture matches ratio of summed evidences",
+      "rejected_tamper": true,
+      "detail": ""
+    },
+    {
+      "id": "TT-37",
       "desc": "Manifest SHA-256 exact match & rejects flipped digest",
       "rejected_tamper": true,
       "detail": ""

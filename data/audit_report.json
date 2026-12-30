@@ -1,12 +1,11 @@
 {
   "n_checked_by_calculation": 12,
-  "n_flagged": 7,
+  "n_flagged": 6,
   "flagged_ids": [
     "AUD-03",
     "AUD-04",
     "AUD-06",
     "AUD-08",
-    "AUD-10",
     "AUD-11",
     "AUD-12"
   ],
@@ -114,13 +113,13 @@
     {
       "id": "AUD-10",
       "source": "Physics Commons #12650 Sec. 3",
-      "claim": "Track-C max(sig_n/sig_q) vs max across all tracks (Track D first 4 pairs reach 1.312)",
+      "claim": "Track-C max(sig_n/sig_q) recomputed vs #12650 quoted 1.286 (A/B disjointness confirmed)",
       "computed": 1.2900120336943444,
-      "printed": 1.3119917196510424,
-      "rel_diff_pct": 1.6752915149909742,
+      "printed": 1.286,
+      "rel_diff_pct": 0.31197773672973017,
       "threshold_pct": 1.0,
-      "flagged": true,
-      "note": "Track C is disjoint from A and B only, NOT from Track D's first 4 pairs [1.254, 1.312]"
+      "flagged": false,
+      "note": "Confirmed #12650 (withdrew earlier false correction): #12650 states C vs A and B only (not D), and uses 0-based row indices. Independent note: Track D first 4 pairs also reach [1.254, 1.312]."
     },
     {
       "id": "AUD-11",
@@ -224,7 +223,7 @@
     {
       "id": "MAN-16",
       "source": "Physics Commons #12650 (29 Dec 2026)",
-      "item": "Raw-table S1/S2/S3 analysis, rev-1 critiques on lambda in {0,1} and Track-C post-selection, row-172/174 text typo (actual Track C pair is 173/175)."
+      "item": "Raw-table S1/S2/S3 analysis, rev-1 critiques on lambda in {0,1} and Track-C post-selection; uses 0-based row indices throughout (all 5 Track-C pairs match 1-based minus 1, e.g. 172/174 == 1-based 173/175), and compares Track-C sig_n/sig_q against Tracks A and B only."
     }
   ]
 }

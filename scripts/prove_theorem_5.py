@@ -17,6 +17,59 @@ import flint
 import numpy as np
 
 
+def logsumexp2(a: float, b: float) -> float:
+    m = max(a, b)
+    return m + math.log(math.exp(a - m) + math.exp(b - m))
+
+
+def bayes_mix_2(b0: dict, b1: dict, suffix: str = "") -> dict:
+    """Exact Bayes-rule equal-prior mixture over lambda in {0, 1}:
+      w_lam^free = P(lam) Z_free(lam) / sum_{lam'} P(lam') Z_free(lam')
+      B_mix = (Z_th(0) + Z_th(1)) / (Z_free(0) + Z_free(1))
+    with equal prior P(0) = P(1) = 1/2 (so prior factors cancel cleanly)."""
+    lz_f0, lz_f1 = b0[f"log_Z_free{suffix}"], b1[f"log_Z_free{suffix}"]
+    lz_cb0, lz_cb1 = b0[f"log_Z_CB{suffix}"], b1[f"log_Z_CB{suffix}"]
+    lz_mc0, lz_mc1 = b0[f"log_Z_MC{suffix}"], b1[f"log_Z_MC{suffix}"]
+
+    lse_f = logsumexp2(lz_f0, lz_f1)
+    lse_cb = logsumexp2(lz_cb0, lz_cb1)
+    lse_mc = logsumexp2(lz_mc0, lz_mc1)
+
+    w0_free = math.exp(lz_f0 - lse_f)
+    w1_free = math.exp(lz_f1 - lse_f)
+    w0_cb = math.exp(lz_cb0 - lse_cb)
+    w1_cb = math.exp(lz_cb1 - lse_cb)
+    w0_mc = math.exp(lz_mc0 - lse_mc)
+    w1_mc = math.exp(lz_mc1 - lse_mc)
+
+    m0, s0 = b0[f"post_alpha_mean{suffix}"], b0[f"post_alpha_sd{suffix}"]
+    m1, s1 = b1[f"post_alpha_mean{suffix}"], b1[f"post_alpha_sd{suffix}"]
+    m_mix = w0_free * m0 + w1_free * m1
+    v_within = w0_free * s0**2 + w1_free * s1**2
+    v_between = w0_free * (m0 - m_mix) ** 2 + w1_free * (m1 - m_mix) ** 2
+    v_tot = v_within + v_between
+
+    return {
+        "lambda_0_lnB_CB": lz_cb0 - lz_f0,
+        "lambda_1_lnB_CB": lz_cb1 - lz_f1,
+        "lambda_0_lnB_MC": lz_mc0 - lz_f0,
+        "lambda_1_lnB_MC": lz_mc1 - lz_f1,
+        "w_free_lambda_0": w0_free,
+        "w_free_lambda_1": w1_free,
+        "w_CB_lambda_0": w0_cb,
+        "w_CB_lambda_1": w1_cb,
+        "w_MC_lambda_0": w0_mc,
+        "w_MC_lambda_1": w1_mc,
+        "mix_lnB_CB": lse_cb - lse_f,
+        "mix_lnB_MC": lse_mc - lse_f,
+        "mix_alpha_mean": m_mix,
+        "mix_alpha_sd": math.sqrt(v_tot),
+        "between_lambda_sd": math.sqrt(v_between),
+        "within_lambda_rms_sd": math.sqrt(v_within),
+        "archival_fraction_of_variance": v_between / v_tot,
+    }
+
+
 def run() -> dict:
     flint.ctx.dps = 80
     data_dir = os.path.join(os.path.dirname(SCRIPT_DIR), "data")
@@ -25,39 +78,19 @@ def run() -> dict:
     with open(os.path.join(data_dir, "results_t4.json")) as f:
         t4 = json.load(f)
 
-    # Extract 50/50 archival mixture over hardware-allowed lambda in {0, 1}
-    # (exact symmetric prior when STS-52 flight logs do not specify which HRT was nulled at -13 uK)
+    # Exact Bayes-rule evidence-weighted mixture under equal prior P(lambda=0) = P(lambda=1) = 1/2
     bf_by_label = {b["label"]: b for b in t4["bayes_factors"]}
 
-    def mix_2(b0, b1):
-        # B_mix = 0.5 * B_0 + 0.5 * B_1 (equal prior weight on lambda=0 and lambda=1)
-        l0_cb, l1_cb = b0["lnB_CB"], b1["lnB_CB"]
-        l0_mc, l1_mc = b0["lnB_MC"], b1["lnB_MC"]
-        lnB_cb = max(l0_cb, l1_cb) + math.log(0.5 * (math.exp(l0_cb - max(l0_cb, l1_cb)) + math.exp(l1_cb - max(l0_cb, l1_cb))))
-        lnB_mc = max(l0_mc, l1_mc) + math.log(0.5 * (math.exp(l0_mc - max(l0_mc, l1_mc)) + math.exp(l1_mc - max(l0_mc, l1_mc))))
-        l0_cbb, l1_cbb = b0.get("lnB_CB_birge", l0_cb), b1.get("lnB_CB_birge", l1_cb)
-        lnB_cb_b = max(l0_cbb, l1_cbb) + math.log(0.5 * (math.exp(l0_cbb - max(l0_cbb, l1_cbb)) + math.exp(l1_cbb - max(l0_cbb, l1_cbb))))
-        m0, s0 = b0["post_alpha_mean"], b0["post_alpha_sd"]
-        m1, s1 = b1["post_alpha_mean"], b1["post_alpha_sd"]
-        m_mix = 0.5 * (m0 + m1)
-        v_mix = 0.5 * (s0**2 + s1**2) + 0.25 * (m0 - m1) ** 2
-        return {
-            "lambda_0_lnB_CB": l0_cb,
-            "lambda_1_lnB_CB": l1_cb,
-            "lambda_0_lnB_CB_birge": l0_cbb,
-            "lambda_1_lnB_CB_birge": l1_cbb,
-            "equal_mix_lnB_CB": lnB_cb,
-            "equal_mix_lnB_CB_birge": lnB_cb_b,
-            "equal_mix_lnB_MC": lnB_mc,
-            "equal_mix_alpha_mean": m_mix,
-            "equal_mix_alpha_sd": math.sqrt(v_mix),
-            "between_lambda_sd": 0.5 * abs(m1 - m0),
-            "within_lambda_rms_sd": math.sqrt(0.5 * (s0**2 + s1**2)),
-            "archival_fraction_of_variance": (0.25 * (m0 - m1) ** 2) / v_mix,
-        }
-
-    mix_no_off = mix_2(bf_by_label["S1+S2(0.0,+P+T) no-off"], bf_by_label["S1+S2(1.0,+P+T) no-off"])
-    mix_4track = mix_2(bf_by_label["S1+S2(0.0,+P+T) 4-track"], bf_by_label["S1+S2(1.0,+P+T) 4-track"])
+    b0_no, b1_no = bf_by_label["S1+S2(0.0,+P+T) no-off"], bf_by_label["S1+S2(1.0,+P+T) no-off"]
+    b0_4t, b1_4t = bf_by_label["S1+S2(0.0,+P+T) 4-track"], bf_by_label["S1+S2(1.0,+P+T) 4-track"]
+    mix_no_off = {
+        "unscaled": bayes_mix_2(b0_no, b1_no, ""),
+        "birge_scaled": bayes_mix_2(b0_no, b1_no, "_birge"),
+    }
+    mix_4track = {
+        "unscaled": bayes_mix_2(b0_4t, b1_4t, ""),
+        "birge_scaled": bayes_mix_2(b0_4t, b1_4t, "_birge"),
+    }
 
     # Prior-width scaling check: B(W) = B(0.02) * (W / 0.02)
     prior_widths = [0.005, 0.01, 0.02, 0.05]
@@ -108,13 +141,13 @@ def run() -> dict:
     return {
         "theorem": "T5_archival_mixture_posterior_Josephson_prior_scaling_power_budget",
         "alpha_CB_ref": a_cb_mid,
-        "equal_lambda_mixture_no_offset": mix_no_off,
-        "equal_lambda_mixture_4track_fixed": mix_4track,
+        "equal_prior_bayes_mixture_no_offset": mix_no_off,
+        "equal_prior_bayes_mixture_4track_fixed": mix_4track,
         "prior_width_scaling_lnB_CB": pw_table,
         "josephson_hyperscaling_80dps": josephson,
         "L_knowledge_power_budget": sigma_L_budget,
         "conclusions": {
-            "archival_lambda_dominates_variance_no_off": bool(mix_no_off["archival_fraction_of_variance"] > 0.3),
+            "archival_lambda_dominates_variance_no_off": bool(mix_no_off["unscaled"]["archival_fraction_of_variance"] > 0.3),
             "even_with_S2_and_4track_gap_persists_at_alpha_err": mat_by_label["S1+S2(lam=1.00,+P+T) 4-track-fixed"]["Z_CB"],
             "drop_seg3_alone_Z_CB": mat_by_label["DROP (-13uK,-92nK] (r_raw, MAP nat)"]["Z_CB"],
         },
@@ -127,8 +160,13 @@ if __name__ == "__main__":
     res = run()
     with open(data_out, "w") as f:
         json.dump(res, f, indent=2)
-    m4 = res["equal_lambda_mixture_4track_fixed"]
-    mn = res["equal_lambda_mixture_no_offset"]
-    print(f"T5 PASS: mix(no-off) lnB_CB={mn['equal_mix_lnB_CB']:+.3f} a={mn['equal_mix_alpha_mean']:+.5f}({mn['equal_mix_alpha_sd']*1e5:.0f}) "
-          f"arch_frac={mn['archival_fraction_of_variance']:.3f} | "
-          f"mix(4-track) lnB_CB={m4['equal_mix_lnB_CB']:+.3f} a={m4['equal_mix_alpha_mean']:+.5f}({m4['equal_mix_alpha_sd']*1e5:.0f})")
+    mn = res["equal_prior_bayes_mixture_no_offset"]["unscaled"]
+    mnb = res["equal_prior_bayes_mixture_no_offset"]["birge_scaled"]
+    m4 = res["equal_prior_bayes_mixture_4track_fixed"]["unscaled"]
+    m4b = res["equal_prior_bayes_mixture_4track_fixed"]["birge_scaled"]
+    print(f"T5 PASS: no-off unscaled lnB_CB={mn['mix_lnB_CB']:+.3f} lnB_MC={mn['mix_lnB_MC']:+.3f} "
+          f"a={mn['mix_alpha_mean']:+.5f}({mn['mix_alpha_sd']*1e5:.0f}) frac={mn['archival_fraction_of_variance']:.3f} w0={mn['w_free_lambda_0']:.3f} | "
+          f"no-off birge lnB_CB={mnb['mix_lnB_CB']:+.3f} lnB_MC={mnb['mix_lnB_MC']:+.3f} frac={mnb['archival_fraction_of_variance']:.3f}")
+    print(f"         4-track unscaled lnB_CB={m4['mix_lnB_CB']:+.3f} lnB_MC={m4['mix_lnB_MC']:+.3f} "
+          f"a={m4['mix_alpha_mean']:+.5f}({m4['mix_alpha_sd']*1e5:.0f}) frac={m4['archival_fraction_of_variance']:.3f} w0={m4['w_free_lambda_0']:.3f} | "
+          f"4-track birge lnB_CB={m4b['mix_lnB_CB']:+.3f} lnB_MC={m4b['mix_lnB_MC']:+.3f} frac={m4b['archival_fraction_of_variance']:.3f}")

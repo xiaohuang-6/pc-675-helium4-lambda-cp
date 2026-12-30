@@ -110,17 +110,26 @@ def run(data_dir: str | None = None) -> dict:
         hits = sum(1 for p in plist if tuple(sorted(p)) in auto_set)
         auto_check[nm] = f"{hits}/{len(plist)}"
 
-    # Check quartet (173,174,175,176) explicitly (1-based rows):
-    # row 173 (-0.19927, 0.2574) + row 175 (-0.19760, 0.2036) => Track C (dT=-1.670 nK, rat=1.264)
-    # row 174 (-0.19859, 0.2622) + row 176 (-0.19309, 0.2356) => Track A (dT=-5.500 nK, rat=1.113)
+    # Check quartet (173,174,175,176) explicitly (1-based rows; 0-based = 172,173,174,175):
+    # 1-based 173 / 0-based 172 (-0.19927, 0.2574) + 1-based 175 / 0-based 174 (-0.19760, 0.2036) => Track C (dT=-1.670 nK, rat=1.264)
+    # 1-based 174 / 0-based 173 (-0.19859, 0.2622) + 1-based 176 / 0-based 175 (-0.19309, 0.2356) => Track A (dT=-5.502 nK, rat=1.113)
+    # Note: #12650 uses 0-based indexing throughout (all 5 Track C pairs match 1-based minus 1).
+    tr_c_0based = [sorted([a, b]) for a, b in TR_C]
+    tr_c_1based = [[a + 1, b + 1] for a, b in tr_c_0based]
+    i12650_c_0based = [[142, 143], [148, 149], [154, 155], [172, 174], [186, 187]]
     quartet_173_176 = {
         "pair_C_rows_1based": [173, 175],
+        "pair_C_rows_0based": [172, 174],
         "pair_C_Tn_minus_Tq_nK": float((dT_all[172] - dT_all[174]) * 1e9),
         "pair_C_sig_ratio": float(S_all[172] / S_all[174]),
         "pair_A_rows_1based": [174, 176],
+        "pair_A_rows_0based": [173, 175],
         "pair_A_Tn_minus_Tq_nK": float((dT_all[173] - dT_all[175]) * 1e9),
         "pair_A_sig_ratio": float(S_all[173] / S_all[175]),
-        "row_172_is_Track_D": bool((170, 171) in {tuple(sorted(p)) for p in TR_D}),
+        "row_172_1based_is_Track_D": bool((170, 171) in {tuple(sorted(p)) for p in TR_D}),
+        "all_5_track_C_pairs_1based": tr_c_1based,
+        "all_5_track_C_pairs_0based": tr_c_0based,
+        "matches_issue12650_0based_exact": bool(tr_c_0based == i12650_c_0based),
     }
 
     # --- T-column regressions ---
@@ -203,7 +212,7 @@ def run(data_dir: str | None = None) -> dict:
             "median_step_ratio": float(np.median(step_rats)),
         }
 
-    # --- CRITICAL CHECK: falsifying "#12650 disjoint sig_n/sig_q" claim against Track D & Seg 2 & P1+ ---
+    # --- Track sigma_n/sigma_q telemetry observations (confirming #12650 C vs A/B; noting Track D first 4 separately) ---
     rats_C = np.array([S_all[n] / S_all[q] for q, n in TR_C])
     rats_AB = np.array([S_all[n] / S_all[q] for q, n in TR_A + TR_B])
     rats_D_first4 = np.array([S_all[n] / S_all[q] for q, n in TR_D[:4]])
@@ -371,13 +380,14 @@ def run(data_dir: str | None = None) -> dict:
             "c1_pct_per_uK": common.arb_fmt(c1_arb, 10),
         },
         "per_track_telemetry": per_track,
-        "telemetry_audit_vs_issue12650": {
+        "telemetry_observations": {
             "Track_C_sig_ratio_range": [float(rats_C.min()), float(rats_C.max())],
             "Track_AB_sig_ratio_range": [float(rats_AB.min()), float(rats_AB.max())],
             "Track_D_first4_sig_ratio_range": [float(rats_D_first4.min()), float(rats_D_first4.max())],
             "Track_D_last6_sig_ratio_range": [float(rats_D_last6.min()), float(rats_D_last6.max())],
             "MW_U_C_vs_AB_p": float(mw_C_vs_AB.pvalue),
-            "disjoint_from_AB_only_not_D": bool(rats_C.min() > rats_AB.max() and rats_D_first4.min() > rats_AB.max()),
+            "C_disjoint_from_AB_confirms_issue12650": bool(rats_C.min() > rats_AB.max()),
+            "Track_D_first4_also_elevated_above_AB": bool(rats_D_first4.min() > rats_AB.max()),
         },
         "seg2_audit": {
             "slope_gt_minus400uK_pct": float(-p2_lin[0] * 0.1),
@@ -404,5 +414,5 @@ if __name__ == "__main__":
     print(f"T3 PASS: pairs={res['counts']['n_pairs']} singles={res['counts']['n_singles']} "
           f"BCD_c0={r1['c0_pct']:+.5f}+/-{r1['c0_err_pct']:.5f}% (dBIC={res['tcol_regressions']['BCD_dBIC_T_vs_k']:.1f}) "
           f"Seg3BCD={r2['c0_pct']:+.5f}%+{r2['c1_pct_per_uK']:+.5f}%/uK "
-          f"D_first4_rat={res['telemetry_audit_vs_issue12650']['Track_D_first4_sig_ratio_range']} "
+          f"D_first4_rat={res['telemetry_observations']['Track_D_first4_sig_ratio_range']} "
           f"Seg2_wide_neg={res['seg2_audit']['wide_step_neg_count']}/{res['seg2_audit']['wide_step_n']}")

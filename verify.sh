@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 FLINT_NUM_THREADS=1
 
 # 1. Refuse -O / -OO / PYTHONOPTIMIZE with literal exit 2
 set +e
@@ -43,7 +43,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror "$REPO/src/cpp_crosscheck.cpp" -o "$TMP
 "$TMPBIN" "$PC675_DATA_DIR/LPE_Cp_040803.TXT" > "$REPO/data/cpp_crosscheck.json"
 echo "CPP17 PASS: zero warnings, cross-check written"
 
-# 5. Tamper suite (36 checks)
+# 5. Tamper suite (37 checks)
 python3 -B "$REPO/scripts/tamper_tests.py"
 
 # 6. Markdown math/header/leak hygiene check
